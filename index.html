@@ -747,9 +747,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:13px;
       .pls4 button:first-child{grid-column:1/-1}
       @media(min-width:700px){.pls4 button:first-child{grid-column:auto}.pls4{grid-template-columns:repeat(5,minmax(0,1fr))}.pls4 button{min-height:160px}.pgr4{grid-template-columns:repeat(6,minmax(0,1fr))}.pli4{padding:28px 32px}}
       </style>
-      <h3 class="sh" style="margin:0 0 4px">Plato seçimi</h3>
-      <p class="shp">Standart paketimiz Sarıyer Korusu Plato'da çekilir. Dilerseniz diğer platolarımızdan birini seçebilirsiniz.</p>
-      <div class="pls4" id="pls4" role="radiogroup" aria-label="Plato"></div>
+      <h3 class="sh" style="margin:0 0 4px">Çekim platonuz</h3>
+      <p class="shp" id="pl4n"></p>
       <div class="pli4" id="pli4"></div>
       <div class="sumbar"><div><small class="sumT">Ekstralar toplamı</small><b class="sumV">₺ 0</b></div><button type="button" class="btn" id="go5">Devam: Bilgiler →</button></div>
       <button type="button" class="bkb" data-back="3">← Geri: Paket ve ekstralar</button>
@@ -1519,8 +1518,8 @@ function route(){
 const PL4={sariyer:null,yildiz:"yildiz",londra:"londra",istanbul:"istanbul",tarla:"tarla"};
 const pl4Cur=()=>Object.keys(PL4).find(k=>PL4[k]&&adds.has(PL4[k]))||"sariyer";
 const pl4Pr=sl=>{if(sl==="sariyer")return "Pakete dahil · ücretsiz";const a=itemOf(PL4[sl]);return a.pt||tp(a.p)};
-function renderPl4(){if(!$("#pls4"))return;const cur=pl4Cur(),P=PLATOS.find(x=>x.slug===cur);
-  $("#pls4").innerHTML=PLATOS.map(p=>`<button type="button" role="radio" aria-checked="${p.slug===cur}" class="${p.slug===cur?"on":""}" data-pl4="${p.slug}" style="--img:url(foto/${p.img}.jpg);--pos:${p.pos}">${p.slug===cur?"<em>✓</em>":""}<b>${p.n}</b><small>${pl4Pr(p.slug)}</small></button>`).join("");
+function renderPl4(){if(!$("#pli4"))return;const cur=pl4Cur(),P=PLATOS.find(x=>x.slug===cur);
+  $("#pl4n").innerHTML=(cur==="sariyer"?"Ekstralardan farklı bir plato seçmediniz; çekiminiz standart paketimizdeki <b>Sarıyer Korusu Plato</b>'da yapılacak.":"Ekstralardan seçtiğiniz plato: <b>"+P.n+"</b>.")+' <button type="button" class="lnk" data-back="3">Platoyu değiştir</button>';
   if($("#pli4").dataset.s===cur)return;$("#pli4").dataset.s=cur;
   const n=8,more=P.ph.length-n;
   $("#pli4").innerHTML=`<p class="k">${P.y}</p><h3>${P.n}</h3><p class="t">${P.t}</p><span class="pr">${pl4Pr(cur)}</span><p class="ds">${P.d}</p><ul>${P.li.map(x=>`<li>${x}</li>`).join("")}</ul><div class="pgr4">${P.ph.slice(0,n).map((f,i)=>`<button type="button" data-pl4i="${i}" style="--img:url(g/${f}t.jpg)" aria-label="Fotoğraf ${i+1}"></button>`).join("")}${more>0?`<button type="button" class="more" data-pl4i="${n}">+${more} fotoğraf</button>`:""}</div>`}
