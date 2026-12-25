@@ -524,6 +524,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:13px;
     .stepH span i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--s1);font-style:normal;font-size:11.5px}
     .stepH span.on{color:var(--ink);border-color:var(--ink)}.stepH span.on i{background:var(--ink);color:#fff}
     .stepH span.ok i{background:#6B7F3A;color:#fff}
+    .stepH span.ok{cursor:pointer}.stepH span.ok:hover{border-color:var(--ink);color:var(--ink)}
+    .bkb{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;padding:10px 4px;border:0;background:none;font:600 13.5px Montserrat,sans-serif;color:var(--soft);cursor:pointer}.bkb:hover{color:var(--ink)}
     .lnk{border:0;background:none;padding:10px;font:600 14px Montserrat,sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
     .selPk{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
     .selPk .i{height:96px;border-radius:8px;background:center 30%/cover}
@@ -719,6 +721,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:13px;
       </section>
       <div class="xo" id="xo" hidden></div>
       <div class="sumbar"><div><small class="sumT">Ekstralar toplamı</small><b class="sumV">₺ 0</b></div><button type="button" class="btn" id="go4">Devam: Plato bilgisi →</button></div>
+      <button type="button" class="bkb" data-back="1">← Geri: Tarih ve saat</button>
     </div>
 
     <div id="rs4" hidden>
@@ -749,6 +752,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:13px;
       <div class="pls4" id="pls4" role="radiogroup" aria-label="Plato"></div>
       <div class="pli4" id="pli4"></div>
       <div class="sumbar"><div><small class="sumT">Ekstralar toplamı</small><b class="sumV">₺ 0</b></div><button type="button" class="btn" id="go5">Devam: Bilgiler →</button></div>
+      <button type="button" class="bkb" data-back="3">← Geri: Paket ve ekstralar</button>
     </div>
 
 
@@ -762,6 +766,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:13px;
       <label class="wide">Notunuz<textarea id="nt" rows="3" placeholder="Özel notunuz varsa lütfen buradan belirtiniz…"></textarea></label>
       <p class="err" id="err" role="alert"></p>
       <button class="btn blk" type="submit">Randevu talebi oluştur</button>
+      <button type="button" class="bkb wide" data-back="4">← Geri: Plato bilgisi</button>
     </form>
     <div class="done card" id="ok"></div>
   </div>
@@ -1213,7 +1218,7 @@ const ADDONS=[
 ];
 const PLAN=ADDONS.filter(a=>["yildiz","londra","istanbul","tarla"].includes(a.id));
 const XC={kuafor:"#4C4935",klip:"#57543E",aile:"#636048",kanvas:"#6F6C51",yildiz:"#7C785B",londra:"#878366",tarla:"#938F72",istanbul:"#9E9A7E"};
-const XL=ADDONS.filter(a=>!["yildiz","londra","istanbul","tarla"].includes(a.id)).map(a=>({n:a.n,img:a.img,pos:a.pos,tn:XC[a.id],d:a.d+".",li:a.li,o:[a.id]}));
+const XL=ADDONS.map(a=>({n:a.n,img:a.img,pos:a.pos,tn:XC[a.id],d:a.d+".",li:a.li,o:[a.id]}));
 const XO=[];
 const BUNDLE={id:"set",n:"Albüm Seti",inc:["aile","kanvas"],p:5900};
 const EXTRAS=ADDONS.map(a=>[a.n,a.p]);
@@ -1305,7 +1310,7 @@ const platoV=()=>{const l=["yildiz","londra","istanbul","tarla"].filter(x=>adds.
 const typeV=()=>($('input[name=ty]:checked')||{}).value||"",hourV=()=>($('input[name=hr]:checked')||{}).value||"";
 function toggleAdd(id){
   if(adds.has(id))adds.delete(id);
-  else{ if(id==="set")BUNDLE.inc.forEach(x=>adds.delete(x)); else if(adds.has("set")&&BUNDLE.inc.includes(id))return; adds.add(id); }
+  else{ if(["yildiz","londra","istanbul","tarla"].includes(id))["yildiz","londra","istanbul","tarla"].forEach(x=>adds.delete(x)); if(id==="set")BUNDLE.inc.forEach(x=>adds.delete(x)); else if(adds.has("set")&&BUNDLE.inc.includes(id))return; adds.add(id); }
   renderSell();
 }
 function pkCard(p,btn){const k=PACKS.indexOf(p)+1,ch=curPk===p.n;return `<div class="card pkx ${ch?"chosen":""}"><div class="ph" style="--img:url(foto/${p.img}.jpg);--pos:${p.pos};--tn:${p.tn}"><div class="pm">${p.n}<small>PAKET</small></div><div class="nr"><span class="pn" aria-hidden="true">${k}</span><div class="pr2">${p.pop?'<span class="tg2">EN ÇOK TERCİH EDİLEN</span>':""}<small>${p.lb||"ÇEKİM ALANI"}</small><b>${p.p}</b></div></div></div><div class="pd"><div class="pdh"><span>PAKET İÇERİĞİ</span><button type="button" class="tick" data-choose="${p.n}" aria-pressed="${ch}" aria-label="${p.n} paketini ${ch?"seçildi":"seç"}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div><ul>${p.i.map(x=>`<li>${x}</li>`).join("")}</ul>${p.w?`<div class="pw"><p class="pwh">DİKKAT · PLATO BİLGİLERİ</p><ul>${p.w.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}</div></div>`}
@@ -1370,6 +1375,8 @@ $("#go2").onclick=()=>{if(!$("#d").value){$("#err1").textContent="Lütfen çekim
 $("#rSkip").onclick=()=>{choosePk("");rstep(3);toFlow()};
 $("#go4").onclick=()=>{rstep(4);toFlow()};
 $("#go5").onclick=()=>{rstep(5);toFlow()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-back]");if(b){rstep(+b.dataset.back);toFlow();return}
+  const c=e.target.closest(".stepH span.ok");if(c){const n={r1:1,r3:3,r4:4,r5:5}[c.id];if(n){rstep(n);toFlow()}}});
 ["#hGo","#cartGo"].forEach(x=>$(x).addEventListener("click",()=>{pendingStep=1}));
 $("#pl").innerHTML=PLATOS.map(p=>p.n).map(x=>`<option>${x}</option>`).join("");
 const dMax=(()=>{const x=new Date(now);x.setFullYear(x.getFullYear()+2);return `${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`})();
