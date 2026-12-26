@@ -1208,9 +1208,9 @@ const PACKS=[
   {n:"Standart Dış Çekim",pl:"Sarıyer Korusu Plato",v:0,img:"pla10",pos:"center 35%",tn:"#7C785B",lb:"ÖZEL PAKET",p:"Gül's Bridal",i:PKI,w:["Sarıyer Korusu Plato: giriş ücreti yok, Sarıyer merkezde","Açık ve kapalı alan; ortalama 15 dekor, hazırlık kabini ve cafe","Otopark ücretlidir (200 TL)","Çekim alanına çift yakını alınamamaktadır","Plato 08.30 – 19.00 arası açıktır"]}
 ];
 const ADDONS=[
-  {id:"kuafor",n:"Kuaför hazırlığı",d:"Platoda çekim öncesi kuaför hazırlığı",p:7000,img:"pla13",pos:"center 30%",li:["Hafta içi platoda kuaför hazırlığı: 7.000 TL","Hafta sonu platoda kuaför hazırlığı: 9.000 TL","Fiyat, seçtiğiniz tarihe göre otomatik hesaplanır"]},
+  {id:"kuafor",n:"Kuaför hazırlığı",d:"Platoda çekim öncesi kuaför hazırlığı",p:7000,img:"kuafor",pos:"center 35%",li:["Hafta içi platoda kuaför hazırlığı: 7.000 TL","Hafta sonu platoda kuaför hazırlığı: 9.000 TL","Fiyat, seçtiğiniz tarihe göre otomatik hesaplanır"]},
   {id:"klip",n:"Video klip",d:"Instagram klibi, 1 dakika uzunluğunda",p:5000,img:"yil05",pos:"center 45%",li:["Instagram için müzikli klip","1 dakika uzunluğunda","Fotoğraf çekimiyle birlikte çekilir"]},
-  {id:"aile",n:"2 adet aile albümü",d:"İki aileye birer aile albümü",p:2000,img:"pla11",pos:"center 35%",li:["2 adet aile albümü","Seçtiğiniz fotoğraflarla hazırlanır"]},
+  {id:"aile",n:"2 adet aile albümü",d:"İki aileye birer aile albümü",p:2000,img:"aile",pos:"center 60%",li:["2 adet aile albümü","Seçtiğiniz fotoğraflarla hazırlanır"]},
   {id:"kanvas",n:"Kanvas tablo (50×70 cm)",d:"En sevdiğiniz kare duvarınızda",p:1700,img:"gol02",pos:"center 50%",li:["1 adet kanvas tablo","50×70 cm"]},
   {id:"yildiz",n:"Yıldız Parkı çekimi",d:"Standart paket üzerinde ek ücret alınmaz",p:0,img:"yil01",pos:"center 50%",li:["Sera ve Beyaz Köşk alanlarında çekim","Sadece hafta içi; 09.00 – 11.00 ve 16.00 – 19.00","Otopark ücretlidir"]},
   {id:"londra",n:"Büyük Londra Oteli çekimi",d:"Otel giriş ücreti paketinize dahil değildir; giriş ücreti otele ödenir",p:0,bt:"Otel girişi 7.000 TL",pt:"Ek ücret 7.000 TL",img:"lon04",pos:"center 45%",li:["Güncel otel giriş ücreti: 7.000 TL (otele ödenir)","Giriş ücreti değişebilir, güncel ücret otelden alınır","Yoğunlukta çekim 3 saate kadar uzayabilir"]},
@@ -1557,7 +1557,7 @@ $("#vkAdd").addEventListener("click",()=>{if(!adds.has("klip"))toggleAdd("klip")
 
 /* düğün hikayesi */
 const DH=[
-  {n:"Kuaför Hazırlık",a:"Kuaför",b:"Hazırlık",img:"pla13",pos:"center 30%",d:"Kuaförünüz platoda hazır sizi bekler; saç, makyaj ve gelinlik hazırlığının en güzel anlarını çekiyoruz.",li:["Saç ve makyaj anları","Gelinlik, ayakkabı ve takı detayları","Hazırlıktan sonra aynı platoda çekim"]},
+  {n:"Kuaför Hazırlık",a:"Kuaför",b:"Hazırlık",img:"kuafor",pos:"center 35%",d:"Kuaförünüz platoda hazır sizi bekler; saç, makyaj ve gelinlik hazırlığının en güzel anlarını çekiyoruz.",li:["Saç ve makyaj anları","Gelinlik, ayakkabı ve takı detayları","Hazırlıktan sonra aynı platoda çekim"]},
   {n:"Fotoğraf Çekimi",a:"Fotoğraf",b:"Çekimi",img:"ek04",pos:"center 40%",d:"Dış çekiminizin en doğal ve en özel anlarını, platoda profesyonel ekipmanla fotoğraflıyoruz.",li:["Plato veya dış çekim","Ortalama 200/250 kare, hepsi dijital teslim","Seçtiğiniz 30 kareyle panoramik albüm"]},
   {n:"Video Çekimi",a:"Video",b:"Çekimi",vid:"video/plato.mp4",img:"ek06",pos:"center 50%",d:"Fotoğraf çekiminizle birlikte, aynı platoda hikâyenizi müzikli bir klibe dönüştürüyoruz.",li:["Instagram klibi, 1 dakika uzunluğunda","Müzikli kurgu ve renk düzenleme","Fotoğraf çekimiyle birlikte, aynı platoda"]},
   {n:"Gelin Evi ve Konvoy Çekimi",a:"Gelin Evi ve",b:"Konvoy",img:"ek01",pos:"center 40%",d:"Gelin evinden çıkışın heyecanını, ailenizle kareleri ve konvoy yolculuğunu belgeliyoruz.",li:["Gelin evinden çıkış","Aileyle hatıra kareleri","Konvoy ve yol anları"]},
