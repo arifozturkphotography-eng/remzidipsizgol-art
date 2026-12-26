@@ -710,6 +710,20 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:13px;
       .xs .xcard.act::before{display:none}
       @media (prefers-reduced-motion:reduce){.xs .xcard{animation:none!important}}
       @media(max-width:899px){.xs .xcards{margin-right:-18px;gap:7px;order:-1;align-self:start}.xs .xtx{align-self:start}.xs .xtx h2{font-size:clamp(32px,9vw,44px);margin:6px 0 12px}.xs .xcard{height:46px;animation:xstrip .7s cubic-bezier(.2,.75,.1,1) backwards}.xs .xcard span{left:14px;right:44px;gap:10px}.xs .xcard b{font-size:15px}.xs .xcard em{right:12px}.xs .xcard.act{margin-left:-10px}.xs .xcard:hover{margin-left:0}.xs .xcard.act:hover{margin-left:-10px}}
+
+      @media(max-width:899px){
+        .xs::after{background:linear-gradient(180deg,rgba(8,8,8,.55),transparent 22%,transparent 48%,rgba(8,8,8,.7) 72%)}
+        .xs .xcards{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;margin:0 -18px;padding:2px 18px 6px;scroll-snap-type:x proximity;scroll-padding-left:18px;-webkit-overflow-scrolling:touch}
+        .xs .xcards::-webkit-scrollbar{display:none}
+        .xs .xcard,.xs .xcard.act,.xs .xcard:hover,.xs .xcard.act:hover{flex:none;width:auto;height:36px;margin:0!important;border-radius:999px;animation:none;scroll-snap-align:start;background:rgba(20,18,14,.45)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+        .xs .xcard::after{display:none}
+        .xs .xcard span{position:static;transform:none;display:block;padding:0 14px;line-height:36px}
+        .xs .xcard b{font:500 13px/36px Montserrat,sans-serif!important;letter-spacing:.01em}
+        .xs .xcard.act{background:#fff!important;color:#1b1715;box-shadow:0 0 0 1.5px #D9A93B,0 8px 20px rgba(0,0,0,.35)}
+        .xs .xcard.sel span{padding-left:34px}
+        .xs .xcard em{top:50%;left:6px;right:auto;transform:translateY(-50%);width:22px;height:22px;font-size:11px}
+        .xs .xtx{margin-top:clamp(170px,40svh,360px)}
+      }
       </style>
       <section class="xs" id="xs" aria-roledescription="carousel" aria-label="Ekstra seçenekler">
         <div id="xbg"></div>
@@ -1348,7 +1362,7 @@ function renderX(xb){
   const tx=$("#xtx");tx.classList.remove("open");tx.innerHTML=`<span class="xk">Ekstra seçenek · 0${xI+1}</span><h2>${x.n}</h2><div class="xband"><span>DETAYLAR</span><b>${x.o.length>1?x.o.length+" seçenek":(itemOf(x.o[0]).bt||tp(itemOf(x.o[0]).p))}</b></div><div class="xdp"><p class="xd">${x.d}</p><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul><div class="xbt">${x.o.map(xb).join("")}</div></div>`;
   if(xAnim){tx.classList.remove("an");void tx.offsetWidth;tx.classList.add("an")}
   if(!$("#xcards").children.length)$("#xcards").innerHTML=XL.map((y,k)=>`<button type="button" class="xcard" data-x="${k}" style="--img:url(foto/${y.img}.jpg);--pos:${y.pos}" aria-label="${y.n}"><span><small><i class="xe">Ekstra </i>0${k+1}</small><b>${y.n}</b></span></button>`).join("");
-  $$("#xcards .xcard").forEach(c=>{const k=+c.dataset.x,y=XL[k],sel=y.o.some(i=>adds.has(i)),em=c.querySelector("em");c.classList.toggle("act",k===xI);c.classList.toggle("sel",sel);c.setAttribute("aria-current",k===xI);if(sel&&!em)c.insertAdjacentHTML("afterbegin","<em>✓</em>");if(!sel&&em)em.remove()});
+  $$("#xcards .xcard").forEach(c=>{const k=+c.dataset.x,y=XL[k],sel=y.o.some(i=>adds.has(i)),em=c.querySelector("em");c.classList.toggle("act",k===xI);if(k===xI&&innerWidth<900&&c.parentNode.scrollWidth>c.parentNode.clientWidth){const P=c.parentNode;P.scrollTo({left:P.scrollLeft+c.getBoundingClientRect().left-P.getBoundingClientRect().left-18,behavior:"smooth"})}c.classList.toggle("sel",sel);c.setAttribute("aria-current",k===xI);if(sel&&!em)c.insertAdjacentHTML("afterbegin","<em>✓</em>");if(!sel&&em)em.remove()});
   $("#xnm").textContent="0"+(xI+1);$("#xtp").style.width=((xI+1)/n*100)+"%";$("#xln").style.width=((xI+1)/n*100)+"%";
   xAnim=false;
 }
