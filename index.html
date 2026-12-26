@@ -709,6 +709,28 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:13px;
       .xs .xcard.act{transform:none;margin-left:-24px;box-shadow:inset 3px 0 0 #D9A93B,0 0 0 1.5px #fff,0 16px 34px rgba(0,0,0,.45)}
       .xs .xcard.act::before{display:none}
       @media (prefers-reduced-motion:reduce){.xs .xcard{animation:none!important}}
+
+      .xtap,.xlb{display:none}
+      @media(max-width:899px){
+        .xtap{display:flex;flex-direction:column;align-items:center;gap:6px;position:absolute;z-index:3;left:12%;top:31%;background:none;border:0;padding:0;color:#fff;cursor:pointer;font:600 10.5px Montserrat,sans-serif;letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+        .xtap svg{position:relative;width:46px;height:46px;padding:8px;border-radius:50%;background:rgba(0,0,0,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));animation:xhand 1.6s ease-in-out infinite;transform-origin:50% 80%}
+        .xtap .rg{position:absolute;top:0;left:50%;width:46px;height:46px;margin-left:-23px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:xring 1.6s ease-out infinite}
+        @keyframes xhand{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(3px) scale(.9)}60%{transform:translateY(0) scale(1)}}
+        @keyframes xring{0%,40%{transform:scale(.7);opacity:0}50%{opacity:1}100%{transform:scale(1.7);opacity:0}}
+        .xlb{position:fixed;inset:0;z-index:300;background:#0c0b09;display:flex;flex-direction:column;animation:xlbin .35s ease}
+        .xlb[hidden]{display:none}
+        @keyframes xlbin{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+        .xli{flex:1 1 auto;min-height:0;background:var(--img) center/contain no-repeat}
+        .xli video{width:100%;height:100%;object-fit:contain}
+        .xlx{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);color:#fff;font-size:18px;cursor:pointer}
+        .xls{flex:none;max-height:48svh;overflow:auto;background:#F7F4EE;color:#1b1715;padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+        .xls h3{font:400 26px/1.1 'Bodoni Moda',Didot,serif;margin:0 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+        .xls h3 b{font:600 14px Montserrat,sans-serif;color:#8a6a2c;white-space:nowrap}
+        .xls .xd{font-size:13.5px;color:#3a3430;margin:6px 0 8px}
+        .xls ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:3px;font-size:12.5px}.xls ul li::before{content:"— "}
+        .xls .xbt{display:grid;gap:8px}
+        .xls .xb{min-height:46px;font-size:13.5px}
+      }
       @media(max-width:899px){.xs .xcards{margin-right:-18px;gap:7px;order:-1;align-self:start}.xs .xtx{align-self:start}.xs .xtx h2{font-size:clamp(32px,9vw,44px);margin:6px 0 12px}.xs .xcard{height:46px;animation:xstrip .7s cubic-bezier(.2,.75,.1,1) backwards}.xs .xcard span{left:14px;right:44px;gap:10px}.xs .xcard b{font-size:15px}.xs .xcard em{right:12px}.xs .xcard.act{margin-left:-10px}.xs .xcard:hover{margin-left:0}.xs .xcard.act:hover{margin-left:-10px}}
 
       @media(max-width:899px){
@@ -732,6 +754,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:13px;
       </style>
       <section class="xs" id="xs" aria-roledescription="carousel" aria-label="Ekstra seçenekler">
         <div id="xbg"></div>
+        <button type="button" class="xtap" id="xtap" aria-label="Fotoğrafı ve detayları aç"><span class="rg"></span><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3"/><path d="M12.2 10.2V8.6a1.6 1.6 0 0 1 3.2 0v2"/><path d="M15.4 9.8a1.6 1.6 0 0 1 3.2 0v4.4c0 3.6-2.4 6.3-5.9 6.3h-.6c-2 0-3.3-.8-4.5-2.3l-3-3.8a1.6 1.6 0 0 1 2.4-2.1L9 14"/></svg><b>Dokun, incele</b></button>
         <div class="xtop"><i id="xtp"></i></div>
         <div class="xc">
           <div class="xtx" id="xtx"></div>
@@ -740,6 +763,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:13px;
         </div>
       </section>
       <div class="xo" id="xo" hidden></div>
+      <div class="xlb" id="xlb" hidden><button type="button" class="xlx" id="xlx" aria-label="Kapat">✕</button><div class="xli" id="xli"></div><div class="xls" id="xls"></div></div>
       <div class="sumbar"><div><small class="sumT">Ekstralar toplamı</small><b class="sumV">₺ 0</b></div><button type="button" class="btn" id="go4">Devam: Plato bilgisi →</button></div>
       <button type="button" class="bkb" data-back="1">← Geri: Tarih ve saat</button>
     </div>
@@ -1369,10 +1393,17 @@ function renderX(xb){
   if(!$("#xcards").children.length)$("#xcards").innerHTML=XL.map((y,k)=>`<button type="button" class="xcard" data-x="${k}" style="--img:url(foto/${y.img}.jpg);--pos:${y.pos}" aria-label="${y.n}"><span><small><i class="xe">Ekstra </i>0${k+1}</small><b>${y.n}</b></span></button>`).join("");
   $$("#xcards .xcard").forEach(c=>{const k=+c.dataset.x,y=XL[k],sel=y.o.some(i=>adds.has(i)),em=c.querySelector("em");c.classList.toggle("act",k===xI);if(k===xI&&innerWidth<900&&c.parentNode.scrollWidth>c.parentNode.clientWidth){const P=c.parentNode;P.scrollTo({left:P.scrollLeft+c.getBoundingClientRect().left-P.getBoundingClientRect().left-18,behavior:"smooth"})}c.classList.toggle("sel",sel);c.setAttribute("aria-current",k===xI);if(sel&&!em)c.insertAdjacentHTML("afterbegin","<em>✓</em>");if(!sel&&em)em.remove()});
   $("#xnm").textContent="0"+(xI+1);$("#xtp").style.width=((xI+1)/n*100)+"%";$("#xln").style.width=((xI+1)/n*100)+"%";
+  window._xb=xb;if(!$("#xlb").hidden)fillXlb();
   xAnim=false;
 }
+function fillXlb(){const x=XL[xI],xb=window._xb;$("#xli").innerHTML=x.o[0]==="klip"?'<video src="video/gol.mp4" poster="video/gol.jpg" muted loop playsinline autoplay controls></video>':"";$("#xli").style.setProperty("--img",`url(foto/${x.img}.jpg)`);$("#xls").innerHTML=`<h3>${x.n}<b>${x.o.length>1?x.o.length+" seçenek":(itemOf(x.o[0]).bt||tp(itemOf(x.o[0]).p))}</b></h3><p class="xd">${x.d}</p><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul><div class="xbt">${x.o.map(xb).join("")}</div>`}
+function openXlb(){fillXlb();$("#xlb").hidden=false;document.documentElement.style.overflow="hidden"}
+function closeXlb(){$("#xlb").hidden=true;$("#xli").innerHTML="";document.documentElement.style.overflow=""}
+$("#xtap").onclick=openXlb;$("#xlx").onclick=closeXlb;
+$("#xs").addEventListener("click",e=>{if(innerWidth<900&&(e.target.id==="xbg"||e.target.closest("#xbg")||e.target.classList.contains("xc")||e.target.classList.contains("xs")))openXlb()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#xlb").hidden)closeXlb()});
 const xGo=k=>{xI=(k+XL.length)%XL.length;xAnim=true;renderSell()};
-$("#xcards").addEventListener("click",e=>{const c=e.target.closest(".xcard");if(!c)return;xGo(+c.dataset.x);if(matchMedia("(max-width:899px)").matches)setTimeout(()=>$("#xtx").scrollIntoView({behavior:"smooth",block:"nearest"}),60)});
+$("#xcards").addEventListener("click",e=>{const c=e.target.closest(".xcard");if(!c)return;if(+c.dataset.x===xI&&innerWidth<900)return openXlb();xGo(+c.dataset.x);if(matchMedia("(max-width:899px)").matches)setTimeout(()=>$("#xtx").scrollIntoView({behavior:"smooth",block:"nearest"}),60)});
 $("#xpv").onclick=()=>xGo(xI-1);$("#xnx").onclick=()=>xGo(xI+1);
 addEventListener("keydown",e=>{if($("#rs3").hidden||!$("#v-randevu").classList.contains("on")||e.target.closest("input,textarea,select"))return;if(e.key==="ArrowRight")xGo(xI+1);if(e.key==="ArrowLeft")xGo(xI-1)});
 {let sx=0;const xs=$("#xs");xs.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});xs.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60&&!e.target.closest(".xcards"))xGo(xI+(d<0?1:-1))})}
