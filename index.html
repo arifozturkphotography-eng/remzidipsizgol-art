@@ -712,17 +712,22 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:13px;
       @media(max-width:899px){.xs .xcards{margin-right:-18px;gap:7px;order:-1;align-self:start}.xs .xtx{align-self:start}.xs .xtx h2{font-size:clamp(32px,9vw,44px);margin:6px 0 12px}.xs .xcard{height:46px;animation:xstrip .7s cubic-bezier(.2,.75,.1,1) backwards}.xs .xcard span{left:14px;right:44px;gap:10px}.xs .xcard b{font-size:15px}.xs .xcard em{right:12px}.xs .xcard.act{margin-left:-10px}.xs .xcard:hover{margin-left:0}.xs .xcard.act:hover{margin-left:-10px}}
 
       @media(max-width:899px){
-        .xs::after{background:linear-gradient(180deg,rgba(8,8,8,.55),transparent 22%,transparent 48%,rgba(8,8,8,.7) 72%)}
-        .xs .xcards{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;margin:0 -18px;padding:2px 18px 6px;scroll-snap-type:x proximity;scroll-padding-left:18px;-webkit-overflow-scrolling:touch}
-        .xs .xcards::-webkit-scrollbar{display:none}
-        .xs .xcard,.xs .xcard.act,.xs .xcard:hover,.xs .xcard.act:hover{flex:none;width:auto;height:36px;margin:0!important;border-radius:999px;animation:none;scroll-snap-align:start;background:rgba(20,18,14,.45)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-        .xs .xcard::after{display:none}
-        .xs .xcard span{position:static;transform:none;display:block;padding:0 14px;line-height:36px}
-        .xs .xcard b{font:500 13px/36px Montserrat,sans-serif!important;letter-spacing:.01em}
-        .xs .xcard.act{background:#fff!important;color:#1b1715;box-shadow:0 0 0 1.5px #D9A93B,0 8px 20px rgba(0,0,0,.35)}
-        .xs .xcard.sel span{padding-left:34px}
-        .xs .xcard em{top:50%;left:6px;right:auto;transform:translateY(-50%);width:22px;height:22px;font-size:11px}
-        .xs .xtx{margin-top:clamp(170px,40svh,360px)}
+        .xs::after{background:linear-gradient(90deg,rgba(8,8,8,.35),transparent 60%),linear-gradient(0deg,rgba(8,8,8,.6),transparent 45%)}
+        .xs .xc{gap:14px}
+        .xs .xcards{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-right:-18px;padding:0}
+        .xs .xcard,.xs .xcard:hover,.xs .xcard.act:hover{width:48%;height:38px;margin:0!important;opacity:.9;transition:width .5s cubic-bezier(.2,.75,.1,1),opacity .3s,box-shadow .3s}
+        .xs .xcard b{font-size:13px!important}
+        .xs .xcard span{left:12px;right:34px;gap:8px}
+        .xs .xcard em{right:8px;width:20px;height:20px;font-size:10px}
+        .xs .xcard.act,.xs .xcard.act:hover{order:-1;width:100%;height:46px;opacity:1;margin-bottom:4px!important}
+        .xs .xcard.act b{font-size:16px!important}
+        .xs .xtx h2{font-size:clamp(26px,7.5vw,34px);margin:4px 0 10px;padding-bottom:8px}
+        .xs .xk{font-size:11px}
+        .xs .xband{padding:9px 14px;font-size:10.5px}.xs .xband b{font-size:13.5px}
+        .xs .xdp{padding:13px 14px}
+        .xs .xdp .xd{font-size:13px;margin-bottom:8px}
+        .xs .xdp ul{font-size:12px;gap:2px;margin-bottom:12px}
+        .xs .xdp .xb{min-height:44px;font-size:13px;padding:5px 10px 5px 8px}.xs .xdp .xb i{width:30px;height:30px}
       }
       </style>
       <section class="xs" id="xs" aria-roledescription="carousel" aria-label="Ekstra seçenekler">
